@@ -12,7 +12,6 @@
 </head>
 <body>
 
-  <!-- Header y Navbar fija -->
   <header class="header">
     <nav class="navbar">
       <a href="#inicio" class="logo" data-tab="inicio">
@@ -24,14 +23,17 @@
         <li class="nav-item"><a href="#inicio" class="nav-link active" data-tab="inicio">Inicio</a></li>
         <li class="nav-item"><a href="#lugar" class="nav-link" data-tab="lugar">El Lugar</a></li>
         <li class="nav-item"><a href="#menu" class="nav-link" data-tab="menu">Menú</a></li>
+        <li class="nav-item"><a href="#pedidos" class="nav-link" data-tab="pedidos">Pedidos &amp; Cocina <span id="nav-kitchen-badge" class="nav-badge">0</span></a></li>
         <li class="nav-item"><a href="#reservas" class="nav-link" data-tab="reservas">Reservas</a></li>
         <li class="nav-item"><a href="#contacto" class="nav-link" data-tab="contacto">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
+        <div id="auth-nav-area"></div>
+
         <a href="#reservas" class="btn-reservation" data-tab="reservas">
           <i class="fa-regular fa-calendar-check"></i>
-          <span>Reservar Mesa</span>
+          <span>Reservar</span>
         </a>
 
         <button class="hamburger" id="hamburger" aria-label="Abrir menú">
@@ -43,7 +45,6 @@
 
   <main class="main-content">
 
-    <!-- ==================== PESTAÑA 1: INICIO ==================== -->
     <section class="vista-pestana activa" id="vista-inicio">
       <div class="hero-inicio">
         <div class="hero-overlay"></div>
@@ -56,6 +57,7 @@
           </p>
           <div class="hero-botones">
             <button type="button" class="btn-primario" data-tab="reservas">Reservar Mesa</button>
+            <button type="button" class="btn-secundario" data-tab="pedidos">Realizar Pedido</button>
             <button type="button" class="btn-secundario" data-tab="menu">Explorar la Carta</button>
           </div>
 
@@ -77,7 +79,6 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 2: EL LUGAR ==================== -->
     <section class="vista-pestana" id="vista-lugar">
       <div class="seccion-lugar">
         <div class="encabezado">
@@ -125,7 +126,7 @@
             <div class="tarjeta-flotante-lugar">
               <i class="fa-solid fa-wine-glass-empty"></i>
               <div>
-                <h4>Cava & Maridaje Imperial</h4>
+                <h4>Cava &amp; Maridaje Imperial</h4>
                 <p>Selección curada de Barolos Monfortino, Brunellos Riserva y champagnes de añada.</p>
               </div>
             </div>
@@ -152,7 +153,6 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 3: MENÚ ==================== -->
     <section class="vista-pestana" id="vista-menu">
       <div class="seccion-menu">
         <div class="encabezado">
@@ -161,18 +161,16 @@
           <p class="subtitulo">Creaciones artesanales elaboradas al momento — Valores expresados en USD</p>
         </div>
 
-        <!-- Filtros del menú -->
         <nav class="navegacion-menu" aria-label="Navegación de la carta">
           <ul>
             <li><a href="#" class="activo" data-filtro="todos">Carta Completa (12)</a></li>
-            <li><a href="#" data-filtro="trufa">Trufas & Selección Imperial</a></li>
+            <li><a href="#" data-filtro="trufa">Trufas &amp; Selección Imperial</a></li>
             <li><a href="#" data-filtro="mar">Frutti di Mare</a></li>
-            <li><a href="#" data-filtro="rellenas">Pastas Rellenas & Carnes</a></li>
+            <li><a href="#" data-filtro="rellenas">Pastas Rellenas &amp; Carnes</a></li>
           </ul>
         </nav>
 
-        <!-- Contenedor principal con las 12 tarjetas de pasta de lujo -->
-        <div class="galeria-restaurante">
+        <div class="galeria-restaurante" id="galeria-menu">
 
           <div class="tarjeta-comida" data-categoria="trufa">
             <div class="contenedor-img">
@@ -187,6 +185,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">PORCIÓN DE AUTOR</span>
                 <span class="precio-platillo">$165 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Tagliolini al Tartufo Nero" data-price="165" data-cat="Trufas &amp; Selección Imperial">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -204,6 +205,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">LANGOSTA AZUL ENTERA</span>
                 <span class="precio-platillo">$240 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Linguine all'Astice Royale" data-price="240" data-cat="Frutti di Mare">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -221,6 +225,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">SELECCIÓN RESERVA</span>
                 <span class="precio-platillo">$185 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Ravioli di Foie Gras" data-price="185" data-cat="Pastas Rellenas &amp; Carnes">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -238,6 +245,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">WAGYU A5 CERTIFICADO</span>
                 <span class="precio-platillo">$260 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Pappardelle al Ragù di Wagyu" data-price="260" data-cat="Pastas Rellenas &amp; Carnes">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -255,6 +265,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">30G CAVIAR BELUGA</span>
                 <span class="precio-platillo">$380 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Spaghetti al Caviale Beluga" data-price="380" data-cat="Trufas &amp; Selección Imperial">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -270,8 +283,11 @@
                 <p>Tortellini elaborados con masa enriquecida con azafrán español y láminas de oro comestible de 24k, rellenos de bogavante.</p>
               </div>
               <div class="precio-bloque">
-                <span class="precio-etiqueta">ORO 24K & AZAFRÁN</span>
+                <span class="precio-etiqueta">ORO 24K &amp; AZAFRÁN</span>
                 <span class="precio-platillo">$230 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Tortellini d'Oro &amp; Zafferano" data-price="230" data-cat="Frutti di Mare">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -289,6 +305,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">EDICIÓN NEBRODI</span>
                 <span class="precio-platillo">$145 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Fettuccine Carbonara Imperiale" data-price="145" data-cat="Trufas &amp; Selección Imperial">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -306,6 +325,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">TRUFA BLANCA DE ALBA</span>
                 <span class="precio-platillo">$320 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Gnocchi al Tartufo Bianco" data-price="320" data-cat="Trufas &amp; Selección Imperial">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -323,6 +345,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">REDUCCIÓN BAROLO DOCG</span>
                 <span class="precio-platillo">$195 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Agnolotti al Barolo &amp; Filetto" data-price="195" data-cat="Pastas Rellenas &amp; Carnes">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -340,6 +365,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">ERIZO DEL MEDITERRÁNEO</span>
                 <span class="precio-platillo">$180 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Bucatini Cacio e Pepe con Riccio" data-price="180" data-cat="Frutti di Mare">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -357,6 +385,9 @@
               <div class="precio-bloque">
                 <span class="precio-etiqueta">BECHAMEL TRUFADA</span>
                 <span class="precio-platillo">$170 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Cannelloni all'Anatra &amp; Pinoli" data-price="170" data-cat="Pastas Rellenas &amp; Carnes">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -372,8 +403,11 @@
                 <p>Pasta de Apulia acompañada de pesto de pistachos de Bronte DOP, carne fresca de cangrejo real y aceite de oliva virgen extra.</p>
               </div>
               <div class="precio-bloque">
-                <span class="precio-etiqueta">CANGREJO REAL & BRONTE</span>
+                <span class="precio-etiqueta">CANGREJO REAL &amp; BRONTE</span>
                 <span class="precio-platillo">$210 USD</span>
+                <button type="button" class="btn-add-order" data-dish="Orecchiette al Pistacchio e Granchio" data-price="210" data-cat="Frutti di Mare">
+                  <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
               </div>
             </div>
           </div>
@@ -382,7 +416,134 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 4: RESERVAS (SISTEMA INTERACTIVO) ==================== -->
+    <section class="vista-pestana" id="vista-pedidos">
+      <div class="seccion-pedidos">
+        <div class="encabezado">
+          <span class="estrellas">✦ ✦ ✦</span>
+          <h2>Pedidos &amp; Comandas al Chef</h2>
+          <p class="subtitulo">Terminal de salón para comensales y meseros con envío directo a cocina en tiempo real</p>
+        </div>
+
+        <div class="pedidos-mode-bar">
+          <button type="button" class="mode-tab-btn active" data-order-view="terminal">
+            <i class="fa-solid fa-bell-concierge"></i>
+            Terminal de Pedidos (Cliente / Mesero)
+          </button>
+          <button type="button" class="mode-tab-btn" data-order-view="cocina">
+            <i class="fa-solid fa-fire-burner"></i>
+            Monitor del Chef (KDS)
+            <span id="kds-active-count" class="badge">0</span>
+          </button>
+        </div>
+
+        <div id="panel-terminal-pedidos" class="pedidos-grid-layout">
+          <div class="pedidos-catalogo-col">
+            <div class="section-header">
+              <div>
+                <h3>Selección de Platos</h3>
+                <p class="subtitle">Haz clic en cualquier plato para sumarlo a la comanda</p>
+              </div>
+              <select id="order-cat-filter" class="select-compact">
+                <option value="todos">Todas las categorías (12)</option>
+                <option value="trufa">Trufas &amp; Selección Imperial</option>
+                <option value="mar">Frutti di Mare</option>
+                <option value="rellenas">Pastas Rellenas &amp; Carnes</option>
+              </select>
+            </div>
+
+            <div class="quick-dishes-grid" id="quick-dishes-grid"></div>
+          </div>
+
+          <aside class="comanda-sidebar">
+            <div class="booking-card">
+              <div class="card-header">
+                <h3>Comanda Actual</h3>
+                <span class="gold-line"></span>
+              </div>
+
+              <form id="order-dispatch-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="order-table">Mesa / Ubicación</label>
+                    <select id="order-table" required>
+                      <option value="M-01 (Terraza VIP)">M-01 · Terraza VIP</option>
+                      <option value="M-02 (Terraza VIP)">M-02 · Terraza VIP</option>
+                      <option value="M-03 (Terraza VIP)">M-03 · Terraza VIP</option>
+                      <option value="M-04 (Salón Principal)" selected>M-04 · Salón Principal</option>
+                      <option value="M-05 (Salón Principal)">M-05 · Salón Principal</option>
+                      <option value="M-06 (Salón Principal)">M-06 · Salón Principal</option>
+                      <option value="M-07 (Salón Principal)">M-07 · Salón Principal</option>
+                      <option value="M-08 (Cava Privada)">M-08 · Cava Privada</option>
+                      <option value="M-09 (Cava Privada)">M-09 · Cava Privada</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="order-priority">Prioridad</label>
+                    <select id="order-priority">
+                      <option value="Normal" selected>Normal</option>
+                      <option value="VIP">Servicio VIP</option>
+                      <option value="Urgente">Urgente / Marchar Ya</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="order-staff">Responsable / Mesero</label>
+                  <input type="text" id="order-staff" placeholder="Nombre del mesero o titular" required>
+                </div>
+
+                <div class="order-items-box" id="order-cart-list">
+                  <p class="placeholder-text">Aún no has agregado platos a la comanda.</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="order-general-notes">Indicaciones para el Chef (Opcional)</label>
+                  <textarea id="order-general-notes" rows="2" placeholder="Punto de cocción, alergias, orden de salida..."></textarea>
+                </div>
+
+                <div class="order-totals-box">
+                  <div class="total-line">
+                    <span>Subtotal Platos</span>
+                    <span id="order-subtotal">$0 USD</span>
+                  </div>
+                  <div class="total-line">
+                    <span>Servicio de Mesa (10%)</span>
+                    <span id="order-service">$0 USD</span>
+                  </div>
+                  <div class="total-line grand-total">
+                    <span>Total Estimado</span>
+                    <span id="order-total">$0 USD</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-gold" id="btn-send-to-chef" disabled>
+                  <i class="fa-solid fa-paper-plane"></i> Enviar Comanda al Chef
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+
+        <div id="panel-monitor-cocina" class="kds-wrapper" style="display: none;">
+          <div class="kds-toolbar">
+            <div class="filter-bar" style="margin-bottom: 0;">
+              <button type="button" class="filter-btn active" data-kds-filter="activos">En Curso</button>
+              <button type="button" class="filter-btn" data-kds-filter="pendiente">Pendientes</button>
+              <button type="button" class="filter-btn" data-kds-filter="preparando">En Preparación</button>
+              <button type="button" class="filter-btn" data-kds-filter="listo">Listos para Servir</button>
+              <button type="button" class="filter-btn" data-kds-filter="entregado">Entregados</button>
+            </div>
+            <button type="button" id="btn-clear-delivered" class="btn-outline-gold">
+              <i class="fa-solid fa-broom"></i> Limpiar Entregados
+            </button>
+          </div>
+
+          <div class="kds-board" id="kds-board"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="vista-pestana" id="vista-reservas">
       <div class="seccion-reservas">
         <div class="encabezado">
@@ -399,7 +560,6 @@
         </div>
 
         <div class="reservas-container">
-          <!-- Panel izquierdo: Mapa interactivo del salón -->
           <div class="floorplan-section">
             <div class="section-header">
               <div>
@@ -413,7 +573,6 @@
               </div>
             </div>
 
-            <!-- Filtros de zona -->
             <div class="filter-bar">
               <button type="button" class="filter-btn active" data-zone="all">Todo el Salón</button>
               <button type="button" class="filter-btn" data-zone="terraza">Terraza VIP</button>
@@ -421,11 +580,9 @@
               <button type="button" class="filter-btn" data-zone="privado">Cava Privada</button>
             </div>
 
-            <!-- Mapa visual de mesas -->
             <div class="floorplan-canvas" id="tables-grid"></div>
           </div>
 
-          <!-- Panel derecho: Formulario de reserva -->
           <aside class="booking-section">
             <div class="booking-card">
               <div class="card-header">
@@ -434,7 +591,6 @@
               </div>
 
               <form id="booking-form">
-                <!-- Resumen de mesa elegida -->
                 <div class="selected-table-box" id="selected-table-display">
                   <span class="placeholder-text">Selecciona una mesa en el plano</span>
                 </div>
@@ -496,7 +652,6 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 5: CONTACTO ==================== -->
     <section class="vista-pestana" id="vista-contacto">
       <div class="seccion-contacto">
         <div class="encabezado">
@@ -548,17 +703,17 @@
           <form class="formulario-contacto" id="contact-form">
             <h3>Envíenos un Mensaje</h3>
             <div class="campo-grupo">
-              <input type="text" placeholder="Nombre y Apellido" required>
-              <input type="email" placeholder="Correo electrónico" required>
+              <input type="text" id="contact-name" placeholder="Nombre y Apellido" required>
+              <input type="email" id="contact-email" placeholder="Correo electrónico" required>
             </div>
             <div class="campo-grupo">
-              <input type="tel" placeholder="Teléfono / WhatsApp" required>
-              <select required>
+              <input type="tel" id="contact-phone" placeholder="Teléfono / WhatsApp" required>
+              <select id="contact-reason" required>
                 <option value="" disabled selected>Motivo de consulta</option>
                 <option value="mesa">Consulta de Mesa / Velada</option>
                 <option value="privado">Evento Privado en Cava</option>
                 <option value="menu">Consultas sobre la Carta / Alergias</option>
-                <option value="prensa">Prensa & Alianzas</option>
+                <option value="prensa">Prensa &amp; Alianzas</option>
               </select>
             </div>
             <textarea rows="5" placeholder="Escriba su mensaje o requerimiento especial..." required></textarea>
@@ -570,7 +725,66 @@
 
   </main>
 
-  <!-- Modal de Confirmación / Ticket de Reserva -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-card modal-auth">
+      <button type="button" class="close-modal" id="close-auth">&times;</button>
+      <div class="ticket-header">
+        <span class="brand-icon">✦</span>
+        <h3>ACCESO EXCLUSIVO</h3>
+        <p class="auth-subtitle" id="auth-context-msg">Regístrate o inicia sesión para interactuar con Pasta allaHuaki.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" data-auth-mode="register">Registrarse</button>
+        <button type="button" class="auth-tab-btn" data-auth-mode="login">Iniciar Sesión</button>
+      </div>
+
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="reg-name">Nombre Completo</label>
+          <input type="text" id="reg-name" placeholder="Ej. Marco Bellini" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Correo Electrónico</label>
+          <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-phone">Teléfono</label>
+            <input type="tel" id="reg-phone" placeholder="+54 9 388 000-0000" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-role">Perfil de Acceso</label>
+            <select id="reg-role" required>
+              <option value="Comensal" selected>Comensal</option>
+              <option value="Mesero">Mesero</option>
+              <option value="Chef">Chef de Cocina</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Contraseña</label>
+          <input type="password" id="reg-pass" placeholder="Mínimo 4 caracteres" minlength="4" required>
+        </div>
+        <p class="auth-error" id="reg-error"></p>
+        <button type="submit" class="btn-gold">Crear Cuenta y Entrar</button>
+      </form>
+
+      <form id="login-form" class="auth-form" style="display: none;">
+        <div class="form-group">
+          <label for="login-email">Correo Electrónico</label>
+          <input type="email" id="login-email" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" placeholder="Tu contraseña" required>
+        </div>
+        <p class="auth-error" id="login-error"></p>
+        <button type="submit" class="btn-gold">Ingresar al Restaurante</button>
+      </form>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="ticket-modal">
     <div class="modal-card">
       <button type="button" class="close-modal" id="close-ticket">&times;</button>
@@ -588,7 +802,6 @@
     </div>
   </div>
 
-  <!-- Modal de Lista de Reservas Activas -->
   <div class="modal-overlay" id="list-modal">
     <div class="modal-card modal-wide">
       <button type="button" class="close-modal" id="close-list">&times;</button>
@@ -600,7 +813,8 @@
     </div>
   </div>
 
-  <!-- Footer -->
+  <div class="toast-notification" id="toast-notification"></div>
+
   <footer class="footer">
     <div class="footer-content">
       <p>&copy; 2026 Pasta allaHuaki — Experiencia Culinaria Exclusiva. Todos los derechos reservados.</p>
